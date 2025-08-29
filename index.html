@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mitte Test mit Runden</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      display: flex;
+      justify-content: center; /* horizontal */
+      align-items: center;     /* vertikal */
+      background: #eee;
+      font-family: Arial, sans-serif;
+    }
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    iframe {
+      width: 560px;
+      height: 315px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .round-display {
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    button {
+      background: #0073e6;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #005bb5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="round-display" id="roundDisplay">Runde 1 von 20</div>
+    <iframe id="ytplayer"
+      src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+      allowfullscreen>
+    </iframe>
+    <button id="next">➡️ Weiter</button>
+  </div>
+
+  <script>
+    const player = document.getElementById("ytplayer");
+    const nextBtn = document.getElementById("next");
+    const roundDisplay = document.getElementById("roundDisplay");
+
+    const videos = [
+      "dQw4w9WgXcQ","kxopViU98Xo","9bZkp7q19f0","3JZ_D3ELwOQ","60ItHLz5WEA",
+      "RgKAFK5djSk","hY7m5jjJ9mM","C0DPdy98e4c","FTQbiNvZqaY","oHg5SJYRHA0",
+      "YQHsXMglC9A","tVj0ZTS4WF4","kJQP7kiw5Fk","2Vv-BfVoq4g","fRh_vgS2dFE",
+      "pRpeEdMmmQ0","fJ9rUzIMcZQ","eY52Zsg-KVI","ktvTqknDobU","VbfpW0pbvaU"
+    ];
+
+    let current = 0;
+
+    function updateRound() {
+      roundDisplay.textContent = `Runde ${current + 1} von ${videos.length}`;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      current = (current + 1) % videos.length;
+      player.src = `https://www.youtube.com/embed/${videos[current]}`;
+      updateRound();
+    });
+
+    updateRound(); // Startanzeige
+  </script>
+</body>
+</html>
